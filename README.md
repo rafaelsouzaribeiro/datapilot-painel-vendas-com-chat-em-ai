@@ -118,14 +118,6 @@ Ao carregar os dados, o painel lê `data/sales.csv`, padroniza textos, status e 
 - Para mudar os dados, edite `data/sales.csv`. Alterações feitas em `sales_clean.csv` são perdidas.
 - O resultado fica em cache. Depois de editar a base, reinicie a aplicação ou limpe o cache pelo menu do Streamlit.
 
-`src/preprocess.py` e o notebook `main.ipynb` têm um ETL próprio, que não é necessário para abrir o painel. Eles também removem duplicatas e registros inválidos, etapa que o painel não faz, e gravam o mesmo arquivo em outro formato:
-
-| | Separador | Decimal |
-| --- | --- | --- |
-| Painel (`src/app.py`) | `,` | `.` |
-| ETL (`src/preprocess.py` e notebook) | `;` | `,` |
-
-O painel sobrescreve a versão do ETL na próxima carga. Com a base atual, os indicadores são os mesmos nos dois casos.
 
 ## Configuração da IA
 
@@ -158,7 +150,6 @@ A cada pergunta, o projeto envia ao OpenRouter o texto digitado e as métricas a
 │   ├── llm.py               # Integração com o OpenRouter
 │   ├── metrics.py           # Cálculo dos indicadores
 │   └── preprocess.py        # ETL independente do painel
-├── main.ipynb               # Análise exploratória e ETL comentado
 ├── main.py                  # Ponto de entrada da aplicação
 ├── requirements.txt         # Dependências, incluindo Jupyter
 └── pyproject.toml           # Metadados e dependências do projeto
@@ -166,4 +157,4 @@ A cada pergunta, o projeto envia ao OpenRouter o texto digitado e as métricas a
 
 ## Tecnologias
 
-Python, pandas, Streamlit, Plotly Express, OpenRouter e Jupyter Notebook.
+Python, pandas, Streamlit, Plotly Express, OpenRouter.
