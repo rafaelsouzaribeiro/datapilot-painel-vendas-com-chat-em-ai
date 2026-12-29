@@ -1,0 +1,27 @@
+# Segredos
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Configuração local do Claude Code
+.claude/settings.local.json
+
+# Sistema e editores
+.DS_Store
+.vscode/
+.idea/
