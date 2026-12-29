@@ -18,6 +18,7 @@ from src.metrics import (
     total_pedidos,
     produtos_vendidos,
     receita_media_por_cliente,
+    receita_por_cliente,
 )
 
 DEFAULT_MODEL = "~openai/gpt-mini-latest"
@@ -142,6 +143,7 @@ def build_data_context(df: pd.DataFrame):
         "ticket_medio": ticket_medio(df),
         "taxa_cancelamento": taxa_cancelamento(df),
         "receita_media_por_cliente": receita_media_por_cliente(df),
+        "receita_por_cliente": receita_por_cliente(df).head(10).to_dict(orient="records"),
         "receita_mensal": receita_mes,
     }
 def build_prompt(question: str, data_context: dict[str, object]) -> str:

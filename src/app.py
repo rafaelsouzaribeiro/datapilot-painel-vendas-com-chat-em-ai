@@ -10,6 +10,7 @@ from src.metrics import (
     total_pedidos,
     receita_total,
     receita_media_por_cliente,
+    receita_por_cliente,
 )
 
 ARQUIVO_TRATADO = Path("data_processed/sales_clean.csv")
@@ -143,6 +144,38 @@ def dashboard():
 
         st.plotly_chart(
             fig,
+            width="stretch",
+            config={"displayModeBar": False, "scrollZoom": False},
+        )
+    clientes = receita_por_cliente(filtered_df).head(10)
+    
+    fig_clientes = px.bar(
+        clientes,
+        x="receita_total",
+        y="cliente_id",
+        orientation="h",
+    )
+    fig_clientes.update_traces(
+        marker_color="#cba6f7",
+        texttemplate="R$ %{x:,.2f}",
+        textposition="outside",
+        cliponaxis=False,
+        hovertemplate="%{y}<br>R$ %{x:,.2f}<extra></extra>",
+    )
+    fig_clientes.update_layout(
+        height=420,
+        margin={"l": 20, "r": 110, "t": 20, "b": 16},
+        separators=",.",
+        xaxis_title=None,
+        yaxis_title=None,
+    )
+    fig_clientes.update_xaxes(tickprefix="R$ ", tickformat=",.0f")
+    fig_clientes.update_yaxes(autorange="reversed")
+
+    with st.container(border=True):
+        st.subheader(":material/group: Receita por cliente (10 maiores)")
+        st.plotly_chart(
+            fig_clientes,
             width="stretch",
             config={"displayModeBar": False, "scrollZoom": False},
         )

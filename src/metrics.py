@@ -55,3 +55,17 @@ def receita_media_por_cliente(dados: pd.DataFrame) -> float:
     """Receita concluída dividida pela quantidade de clientes distintos."""
     clientes = clientes_unicos(dados)
     return receita_total(dados) / clientes if clientes else 0.0
+
+def receita_por_cliente(dados: pd.DataFrame) -> pd.DataFrame:
+    """Receita concluída, pedidos e ticket médio de cada cliente, da maior para a menor receita."""
+    resultado = (
+        pedidos_concluidos(dados)
+        .groupby("cliente_id", as_index=False)
+        .agg(
+            receita_total=("receita", "sum"),
+            pedidos=("pedido_id", "nunique"),
+        )
+        .sort_values("receita_total", ascending=False, ignore_index=True)
+    )
+    resultado["ticket_medio"] = resultado["receita_total"] / resultado["pedidos"]
+    return resultado.round(2)
