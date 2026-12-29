@@ -130,11 +130,6 @@ OPENROUTER_MODEL=~openai/gpt-mini-latest
 
 `OPENROUTER_MODEL` é opcional; o valor acima é o padrão. Sem a chave, o chat apenas pede que ela seja definida. O `.env` já está no `.gitignore`.
 
-A cada pergunta, o projeto envia ao OpenRouter o texto digitado e as métricas agregadas, não as linhas do CSV. Isso traz dois limites:
-
-- O modelo só conhece os indicadores gerais e a receita por mês. Ele não recebe dados por categoria, produto, cidade ou canal.
-- As perguntas são independentes: o histórico aparece na tela, mas não é enviado ao modelo.
-
 `src/llm.py` também contém `run_agent`, uma versão com chamadas de ferramentas que ainda não está ligada à interface.
 
 ## Estrutura do projeto
@@ -149,7 +144,6 @@ A cada pergunta, o projeto envia ao OpenRouter o texto digitado e as métricas a
 │   ├── app.py               # Interface Streamlit: carga, painel e chat
 │   ├── llm.py               # Integração com o OpenRouter
 │   ├── metrics.py           # Cálculo dos indicadores
-│   └── preprocess.py        # ETL independente do painel
 ├── main.py                  # Ponto de entrada da aplicação
 ├── requirements.txt         # Dependências, incluindo Jupyter
 └── pyproject.toml           # Metadados e dependências do projeto
