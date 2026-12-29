@@ -50,3 +50,8 @@ def receita_por_mes(dados: pd.DataFrame) -> pd.DataFrame:
         .sum()
         .sort_values("mes")
     )
+
+def receita_media_por_cliente(dados: pd.DataFrame) -> float:
+    """Receita concluída dividida pela quantidade de clientes distintos."""
+    clientes = clientes_unicos(dados)
+    return receita_total(dados) / clientes if clientes else 0.0

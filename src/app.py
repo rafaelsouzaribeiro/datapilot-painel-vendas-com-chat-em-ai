@@ -9,6 +9,7 @@ from src.metrics import (
     receita_por_mes,
     total_pedidos,
     receita_total,
+    receita_media_por_cliente,
 )
 
 ARQUIVO_TRATADO = Path("data_processed/sales_clean.csv")
@@ -105,6 +106,12 @@ def dashboard():
         st.metric(
             ":green-badge[:material/analytics: Ticket médio]",
             f"R$ {ticket_medio(filtered_df):,.2f}",
+            border=True,
+            height=132,
+        )
+        st.metric(
+            ":orange-badge[:material/group: Receita média por cliente]",
+            f"R$ {receita_media_por_cliente(filtered_df):,.2f}",
             border=True,
             height=132,
         )
